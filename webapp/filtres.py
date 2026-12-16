@@ -61,6 +61,7 @@ def filtrer(df, debut, fin, theme=None, prix=None, interieur=None):
     if res.empty:
         return res
     res["seance_debut"] = [p[0] for p in prochaines[prochaines.notna()]]
+    res["seance_fin"] = [p[1] for p in prochaines[prochaines.notna()]]
 
     res["en_cours"] = res["seance_debut"] <= maintenant
     res["a_partir_de"] = res["seance_debut"].where(res["seance_debut"] > debut, debut)

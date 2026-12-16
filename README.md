@@ -1,4 +1,4 @@
-# Que faire à Paris ?
+# Que faire à Paris maintenant ?
 
 Application web qui liste les événements de Paris (concerts, expositions, ateliers...) avec la météo,
 un itinéraire Google Maps et un lien de réservation. On peut chercher par jour, thème, prix, lieu et distance.
@@ -11,7 +11,7 @@ Données : [Que faire à Paris](https://opendata.paris.fr) (open data de la Vill
 |---|---|---|
 | `data_collector` | télécharge les données avec curl (API) | bash |
 | `data_integrator` | nettoie les données avec pandas, archive le fichier brut | Python |
-| `webapp` | site web (Flask) | Python |
+| `webapp` | site web (Flask) ; `analyse.py` calcule les statistiques descriptives (quartiles, percentiles) affichées sur chaque carte | Python |
 | `bin` | lance tout : mise à jour des données toutes les heures + site | bash |
 
 ## Lancer l'application
