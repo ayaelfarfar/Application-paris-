@@ -4,21 +4,23 @@
 cd "$(dirname "$0")"
 export PORT=${1:-5000}
 
-if ! command -v python3 > /dev/null || ! command -v curl > /dev/null; then
-  echo "Il manque python3 ou curl. Installez-les avec :"
-  echo "  Debian/Ubuntu : sudo apt-get install -y python3 python3-venv python3-pip curl"
-  echo "  Fedora        : sudo dnf install -y python3 python3-pip curl"
-  echo "  Arch          : sudo pacman -S python python-pip curl"
-  echo "  openSUSE      : sudo zypper install -y python3 python3-pip curl"
-  echo "  Alpine        : sudo apk add python3 py3-pip curl bash"
+if ! command -v curl > /dev/null; then
+  echo "Il manque curl. Installez-le avec :"
+  echo "  Debian/Ubuntu : sudo apt-get install -y curl"
+  echo "  Fedora        : sudo dnf install -y curl"
+  echo "  Arch          : sudo pacman -S curl"
+  echo "  openSUSE      : sudo zypper install -y curl"
+  echo "  Alpine        : sudo apk add curl bash"
   exit 1
 fi
 
-if [[ ! -d .venv ]]; then
-  python3 -m venv .venv || { rm -rf .venv; echo "Installez le module venv (Debian/Ubuntu : sudo apt-get install python3-venv)"; exit 1; }
+if ! command -v uv > /dev/null; then
+  echo "Installation de uv"
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  export PATH="$HOME/.local/bin:$PATH"
 fi
-source .venv/bin/activate
-pip install -q -r requirements.txt
 
+uv sync --frozen
+source .venv/bin/activate
 bash install.sh
 bash bin/run.sh

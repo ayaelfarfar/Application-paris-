@@ -21,7 +21,7 @@ Avec Docker (ou Podman) :
     bash deployer.sh          # puis ouvrir http://localhost:5000
     bash deployer.sh stop     # pour arrêter
 
-Sans Docker (Linux avec python3 et curl) :
+Sans Docker (Linux avec curl ; uv installe Python et les librairies) :
 
     bash lancer.sh            # puis ouvrir http://localhost:5000
 

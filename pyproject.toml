@@ -1,0 +1,10 @@
+[project]
+name = "que-faire-a-paris"
+version = "1.0.0"
+description = "Événements de Paris avec météo, itinéraire et réservation"
+requires-python = ">=3.11"
+dependencies = [
+    "flask",
+    "gunicorn",
+    "pandas",
+]
