@@ -1,5 +1,4 @@
 #!/bin/bash
-# Lance l'appli sans Docker, sur n'importe quelle distribution Linux.
 # Usage : bash lancer.sh [port]      (5000 par défaut)
 cd "$(dirname "$0")"
 export PORT=${1:-5000}
@@ -24,3 +23,5 @@ uv sync --frozen
 source .venv/bin/activate
 bash install.sh
 bash bin/run.sh
+
+

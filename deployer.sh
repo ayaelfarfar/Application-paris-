@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Déploie l'appli dans un conteneur (Docker ou Podman) sur n'importe quelle distribution Linux.
 # Usage : bash deployer.sh [port|stop]   (port 5000 par défaut)
-# Variable facultative : RESEAU=host ./deployer.sh   (si la page ne répond pas, ex. Podman sous WSL)
+# Variable facultative : RESEAU=host ./deployer.sh  si la page ne répond pas
 set -euo pipefail
 cd "$(dirname "$0")"
 
