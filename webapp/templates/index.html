@@ -78,7 +78,7 @@
 
     /* ---------- Repères statistiques ---------- */
     .reperes { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .7rem; }
-    .repere { font-size: .72rem; padding: .15rem .65rem; border-radius: 20px; background: rgba(255,255,255,.14); color: #f0eadb; }
+    .repere { font-size: .72rem; padding: .15rem .65rem; border-radius: 20px; background: rgba(0,0,0,.62); color: #f0eadb; }
 
     @media (max-width: 640px) { .nav { padding: 1.2rem; } form.filtres { padding: 1rem 1.2rem 1.8rem; } }
   </style>
@@ -161,11 +161,7 @@
       <div class="haut"><span>{{ j[0] }} {{ mois[j[1]|int] }} · {{ h }}</span>{% if e.en_cours %}<span class="cours">● En cours</span>{% endif %}</div>
       <h3>{{ e.title }}</h3>
       <div class="bas">
-        <div class="reperes">
-          <span class="repere">{{ e.duree }} · {{ e.duree_type }}</span>
-          {% if e.proche is not none and e.proche >= 60 %}<span class="repere">plus proche que {{ e.proche }} %</span>
-          {% elif e.theme %}<span class="repere">{{ e.theme }} : {{ e.theme_pct }} % des sorties</span>{% endif %}
-        </div>
+        {% if e.reperes %}<div class="reperes">{% for r in e.reperes %}<span class="repere">{{ r }}</span>{% endfor %}</div>{% endif %}
         <div class="ligne">
           {% if c[:2] == "75" and c|length >= 5 %}{% set n = c[3:5]|int %}<span>Paris {{ n }}{{ "er" if n == 1 else "e" }}</span>{% elif c %}<span>{{ c }}</span>{% endif %}
           {% if e.distance %}<span>{{ e.distance }}</span>{% endif %}

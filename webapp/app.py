@@ -68,11 +68,7 @@ def lignes(d, meteo, depart=None, limite=100):
             "exterieur": int(r["event_indoor"]) == 0,
             "itineraire": lien_itineraire(depart, r["lat"], r["lon"]),
             "reservation": lien_reservation(r),
-            "duree": rp["duree"],
-            "duree_type": rp["duree_type"],
-            "proche": int(rp["plus_proche_que"]) if "plus_proche_que" in rp else None,
-            "theme": rp["theme"],
-            "theme_pct": int(rp["theme_pct"]),
+            "reperes": rp["tags"],
         })
     return out
 
