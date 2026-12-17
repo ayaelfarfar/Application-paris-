@@ -19,8 +19,8 @@ Données : [Que faire à Paris](https://opendata.paris.fr/) (open data de la Vil
 
 Pour chaque recherche, `webapp/analyse.py` situe chaque sortie par rapport aux autres :
 
-- **prix** : le montant est lu dans le texte de tarif (ex. « Adulte : 14,50 € ») puis comparé aux autres sorties payantes → « plus cher que X % » ou « moins cher que X % ». Les sorties gratuites affichent la part de gratuit, un tarif sans montant affiche « tarif non précisé » ;
-- **distance** : calculée à vol d'oiseau depuis le code postal saisi (ou le centre de Paris par défaut) → « plus proche que X % » ou « plus loin que X % ».
+- **prix** : le montant est lu dans le texte de tarif (ex. « Adulte : 14,50 € ») puis comparé aux autres sorties payantes → « plus cher que X % » ou « moins cher que X % ». 
+- **distance** : calculée à vol d'oiseau depuis le code postal saisi → « plus proche que X % » ou « plus loin que X % ».
 
 ## Lancer l'application
 
@@ -40,4 +40,3 @@ Sans Docker (Linux avec curl ; uv installe Python et les librairies) :
 
     bash lancer.sh            # puis ouvrir http://localhost:5000
 
-Le premier démarrage télécharge les données (environ 30 secondes). Les logs sont dans `log/`, les anciens fichiers bruts dans `archived/raw/`.
