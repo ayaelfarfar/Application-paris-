@@ -2,11 +2,12 @@
 
 Application web qui liste les événements de Paris (concerts, expositions, ateliers...) avec la météo, un itinéraire Google Maps et un lien de réservation. On peut chercher par jour, thème, prix, lieu et distance.
 
+<img width="943" height="500" alt="Capture d&#39;écran 2026-12-16 113014" src="https://github.com/user-attachments/assets/e5b327bc-0619-4303-8420-519ccba9ea00" />
+
 Chaque carte affiche aussi des repères statistiques, par exemple « moins cher que 70 % des sorties » ou « plus proche que 85 % », calculés sur les résultats de la recherche.
 
 Données : [Que faire à Paris](https://opendata.paris.fr/) (open data de la Ville de Paris) et [Open-Meteo](https://open-meteo.com/).
 
-<img width="943" height="500" alt="Capture d&#39;écran 2026-12-16 113014" src="https://github.com/user-attachments/assets/e5b327bc-0619-4303-8420-519ccba9ea00" />
 
 ## Organisation
 
