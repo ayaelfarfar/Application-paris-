@@ -6,6 +6,8 @@ Chaque carte affiche aussi des repères statistiques, par exemple « moins cher 
 
 Données : [Que faire à Paris](https://opendata.paris.fr/) (open data de la Ville de Paris) et [Open-Meteo](https://open-meteo.com/).
 
+![Uploading Capture d'écran 2026-12-16 113014.png…]()
+
 ## Organisation
 
 | Dossier | Rôle | Langage |
