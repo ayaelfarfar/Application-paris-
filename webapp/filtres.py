@@ -6,7 +6,7 @@ FICHIER = os.path.join(os.path.dirname(__file__), "..", "data", "evenements_prop
 
 
 def charger():
-    df = pd.read_csv(FICHIER)
+    df = pd.read_csv(FICHIER, dtype={"address_zipcode": str})
     for c in ["date_start", "date_end"]:
         df[c] = pd.to_datetime(df[c], utc=True).dt.tz_convert(PARIS)
     return df

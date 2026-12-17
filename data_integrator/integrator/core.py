@@ -5,7 +5,7 @@ raw_file_path = "../../data/evenements.csv"
 staged_file_path = "../../data/evenements_propres.csv"
 
 print("Lecture de " + raw_file_path)
-df = pd.read_csv(raw_file_path, sep=";")
+df = pd.read_csv(raw_file_path, sep=";", dtype={"address_zipcode": str})
 
 for c in ["date_start", "date_end"]:
     df[c] = pd.to_datetime(df[c], utc=True, errors="coerce").dt.tz_convert("Europe/Paris")

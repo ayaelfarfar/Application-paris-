@@ -5,7 +5,7 @@ dt=$(date +%Y-%m-%d-%H-%M-%S)
 
 if test -f "$FILE"; then
   echo "$FILE existe. Lancement de l'intégration"
-  bash run.sh
+  bash run.sh || exit 1
   echo "Intégration terminée"
   cp $FILE ../../archived/raw/evenements.csv.$dt
   gzip ../../archived/raw/evenements.csv.$dt
